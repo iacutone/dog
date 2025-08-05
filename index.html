@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lake Eola Dog Walkers - Professional Dog Walking Services | 30 & 60 Minute Walks</title>
+    <meta name="description" content="Professional dog walking services offering 30 and 60 minute walks. Trusted, reliable, and personalized care for your furry family members. Book your walk today!">
+    <meta name="keywords" content="dog walking, pet services, dog walker, pet care, professional dog walking, 30 minute walks, 60 minute walks">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="Lake Eola Dog Walkers - Professional Dog Walking Services">
+    <meta property="og:description" content="Professional dog walking services offering 30 and 60 minute walks. Trusted, reliable care for your pets.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="dog.webp">
+    <link rel="canonical" href="https://eoladogwalkers.com">
+    <link rel='stylesheet' href='styles.css'>
+    <link defer src='app.js'>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg"}>
+    <script defer data-domain="eoladogwalkers.com" src="https://plausible.iacutone.synology.me/js/script.js"></script>
+  </head>
+
+  <body>
+    <main class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-text">
+            <h1>Lake Eola Professional Dog Walking Service</h1>
+            <p class="subtitle">Your pet's happiness is our priority</p>
+            <p class="description">
+              We provide reliable, personalized dog walking services with flexible 30 and 60-minute options. 
+              Your furry family members deserve the best care while you're away.
+            </p>
+
+            <div class="hero-form" id="signup">
+              <h2>Join Our Pack</h2>
+
+              <form id="emailForm">
+                <div class="form-group">
+                  <label for="email">Email Address *</label>
+                  <input type="email" id="email" name="email" required placeholder="your@email.com">
+                </div>
+
+                <button type="submit" class="submit-btn">Start My Dog's Journey</button>
+              </form>
+            </div>
+            
+            <div class="features">
+              <div class="feature">
+                <span class="feature-icon">🐕</span>
+                <h3>Experienced Walkers</h3>
+                <p>Trained professionals who love dogs</p>
+              </div>
+              <div class="feature">
+                <span class="feature-icon">⏰</span>
+                <h3>Flexible Scheduling</h3>
+                <p>30 or 60-minute walks to fit your needs</p>
+              </div>
+              <div class="feature">
+                <span class="feature-icon">📱</span>
+                <h3>Real-time Updates</h3>
+                <p>Photos and updates during every walk</p>
+              </div>
+              <div class="feature">
+                <span class="feature-icon">🛡️</span>
+                <h3>Fully Insured</h3>
+                <p>Peace of mind with complete coverage</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </body>
+  <script>
+    document.getElementById("emailForm").addEventListener("submit", async function (e) {
+      e.preventDefault();
+
+      const emailValue = document.getElementById("email").value;
+
+      const response = await fetch("http://localhost:4000/api/v1/emails/1", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          email: {
+              name: emailValue
+          }
+        })
+      });
+
+      if (response.ok) {
+        alert("Email submitted successfully!");
+      } else {
+          const error = await response.text();
+        alert("Error: " + error);
+      }
+    });
+  </script>
+</html>
